@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ⭐ スマホ対応の最重要設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>クリックゲーム</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      margin-top: 10vh;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      font-size: 6vw;
+    }
+
+    #score {
+      font-size: 12vw;
+      margin: 20px 0;
+    }
+
+    button {
+      font-size: 6vw;
+      padding: 20px 40px;
+      border-radius: 15px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:active {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>クリックゲーム</h1>
+
+  <div id="score">0</div>
+
+  <button onclick="addScore()">タップ！</button>
+
+  <script>
+    let score = 0;
+
+    function addScore() {
+      score++;
+      document.getElementById("score").textContent = score;
+    }
+  </script>
+
+</body>
+</html>

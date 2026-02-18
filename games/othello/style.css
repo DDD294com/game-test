@@ -147,6 +147,11 @@ button:hover {
 
 /* レスポンシブ対応: 画面幅が小さい場合 */
 @media (max-width: 480px) {
+    body {
+        align-items: flex-start; /* 上寄せにする */
+        padding-top: 20px;
+    }
+
     .container {
         padding: 10px;
     }

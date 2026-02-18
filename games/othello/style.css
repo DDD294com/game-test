@@ -1,0 +1,166 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#turn-display {
+    color: #4CAF50;
+}
+
+.scores span {
+    margin-left: 15px;
+}
+
+#score-black {
+    color: black;
+}
+
+#score-white {
+    color: #888;
+    /* 白背景なのでグレーで見やすく */
+}
+
+/* 盤面のスタイル */
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 2px;
+    background-color: #333;
+    /* 枠線の色 */
+    padding: 5px;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    aspect-ratio: 1 / 1;
+    /* 正方形を維持 */
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.cell {
+    background-color: #2E7D32;
+    /* オセロ盤の緑色 */
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cell:hover {
+    background-color: #388E3C;
+    /* ホバー時の明るい緑 */
+}
+
+/* 置ける場所のハイライト */
+.cell.legal {
+    background-color: #66BB6A;
+    /* 標準より明るい緑 */
+    cursor: pointer;
+}
+
+.cell.legal:hover {
+    background-color: #81C784;
+    /* 置ける場所のホバー時はさらに明るく */
+}
+
+/* 石のスタイル */
+.disc {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: transform 0.3s ease-in-out, background-color 0.3s;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.disc.black {
+    background-color: black;
+}
+
+.disc.white {
+    background-color: white;
+}
+
+/* 「置ける場所」のヒント表示（オプション） */
+.cell.hint::after {
+    content: '';
+    width: 20%;
+    height: 20%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #1976D2;
+}
+
+/* レスポンシブ対応: 画面幅が小さい場合 */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .game-info {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .board {
+        gap: 1px;
+    }
+}

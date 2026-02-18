@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>オセロゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>オセロゲーム</h1>
+        
+        <div class="game-info">
+            <div id="turn-display">黒の番です</div>
+            <div class="scores">
+                <span id="score-black">黒: 2</span>
+                <span id="score-white">白: 2</span>
+            </div>
+        </div>
+
+        <div id="board" class="board">
+            <!-- JavaScriptで盤面を生成 -->
+        </div>
+
+        <div class="controls">
+            <button id="reset-btn" onclick="location.reload()">リセット</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

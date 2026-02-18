@@ -1,62 +1,43 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-  <meta charset="UTF-8">
-
-  <!-- ⭐ スマホ対応の最重要設定 -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>クリックゲーム</title>
-
-  <style>
-    body {
-      text-align: center;
-      font-family: sans-serif;
-      margin-top: 10vh;
-      background-color: #f0f0f0;
-    }
-
-    h1 {
-      font-size: 6vw;
-    }
-
-    #score {
-      font-size: 12vw;
-      margin: 20px 0;
-    }
-
-    button {
-      font-size: 6vw;
-      padding: 20px 40px;
-      border-radius: 15px;
-      border: none;
-      background-color: #4CAF50;
-      color: white;
-      cursor: pointer;
-    }
-
-    button:active {
-      background-color: #45a049;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDDゲームポータル</title>
+    <link rel="stylesheet" href="portal.css">
 </head>
 
 <body>
+    <header>
+        <h1>DDDゲームポータル</h1>
+        <p>シンプルで楽しいゲームコレクション</p>
+    </header>
 
-  <h1>クリックゲーム</h1>
+    <main class="container">
+        <!-- ゲームカードのリスト -->
+        <div class="game-grid">
+            <!-- オセロ -->
+            <a href="games/othello/index.html" class="game-card">
+                <div class="card-icon">⚫⚪</div>
+                <div class="card-content">
+                    <h2>オセロ</h2>
+                    <p>定番ボードゲーム。戦略を駆使して相手の石を裏返そう！</p>
+                </div>
+            </a>
 
-  <div id="score">0</div>
+            <!-- 今後新しいゲームを追加する場合はここにカードを追加 -->
+            <!-- 
+            <a href="games/newhame/index.html" class="game-card">
+                ...
+            </a> 
+            -->
+        </div>
+    </main>
 
-  <button onclick="addScore()">タップ！</button>
-
-  <script>
-    let score = 0;
-
-    function addScore() {
-      score++;
-      document.getElementById("score").textContent = score;
-    }
-  </script>
-
+    <footer>
+        <p>&copy; 2026 DDD Games</p>
+    </footer>
 </body>
+
 </html>
